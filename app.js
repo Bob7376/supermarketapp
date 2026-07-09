@@ -1,5 +1,7 @@
 const express = require('express');
 const mysql = require('mysql2');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
 const connection = mysql.createConnection({
@@ -12,6 +14,35 @@ const connection = mysql.createConnection({
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+app.locals.getImageSrc = (image) => {
+  if (!image) {
+    return '';
+  }
+
+  if (/^https?:\/\//i.test(image) || /^data:/i.test(image) || image.startsWith('/')) {
+    return image;
+  }
+
+  const fileName = image.replace(/^images\//i, '');
+  const publicRootPath = path.join(__dirname, 'public', fileName);
+  const publicImagesPath = path.join(__dirname, 'public', 'images', fileName);
+
+  if (fs.existsSync(publicRootPath)) {
+    return `/${fileName}`;
+  }
+
+  if (fs.existsSync(publicImagesPath)) {
+    return `/images/${fileName}`;
+  }
+
+  return `/${fileName}`;
+};
+
+
+// enable static files
+app.use(express.static('public'));
+
 
 connection.connect((error) => {
   if (error) {

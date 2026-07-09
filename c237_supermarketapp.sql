@@ -44,8 +44,8 @@ CREATE TABLE `products` (
 INSERT INTO `products` (`productId`, `productName`, `quantity`, `price`, `image`) VALUES
 (1, 'Apples', 100, 1.50, 'https://media.istockphoto.com/id/614871876/photo/apple-isolated-on-wood-background.jpg?s=2048x2048&w=is&k=20&c=s1xjWXB7dFm4tv0acDHZ5btuyQdi5i6OlDuzeMhlr7s='),
 (2, 'Bananas', 75, 0.80, 'https://media.istockphoto.com/id/1184345169/photo/banana.jpg?s=2048x2048&w=is&k=20&c=9KxwjJ9Q1RPCMoz3KcOd70fdkOgfKhtc-bfP1boW0vI='),
-(3, 'Milk', 50, 3.50, 'https://media.istockphoto.com/id/854296630/photo/glass-of-milk-and-bottle-of-milk-on-the-wood-table.jpg?s=2048x2048&w=is&k=20&c=X_an1XruIM9P4Rmqif_60rAcnSMcqlX-zv4wSj36tTs='),
-(4, 'Bread', 80, 1.80, 'https://media.istockphoto.com/id/1432301803/photo/sliced-bread-pain-de-mie-isolated-on-white-background.jpg?s=2048x2048&w=is&k=20&c=egZlTxH6figMPErpQr0nudgzJTOTvfn9Nstri7lkfMM=');
+(3, 'Milk', 50, 3.50, 'milk.png'),
+(4, 'Bread', 80, 1.80, 'bread.png');
 
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

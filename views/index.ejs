@@ -41,7 +41,7 @@
         <% for(let i=0; i < products.length; i++) { %>
           <tr>
             <td><%= products[i].productName %></td>
-            <td><img src="<%= products[i].image %>" width="20%" alt="<%= products[i].productName %>"></td>
+            <td><img src="<%= getImageSrc(products[i].image) %>" width="20%" alt="<%= products[i].productName %>"></td>
             <td><%= products[i].quantity %></td>
             <td>$<%= products[i].price.toFixed(2) %></td>
             <!-- Edit Link -->
